@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#2b0c17">
+<title>Host Dashboard · Aswini &amp; Amalnadh</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Great+Vibes&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#2b0c17;--wine2:#4a1a2a;--rose:#b76e79;--rose-lt:#e8b4b0;--gold:#c9a063;--gold-lt:#f0d9a8;--ink:#3b1b26;--mute:#8a6a72;--bg:#faf3ef;--card:#fff;--line:#ecd9d4;--ok:#2f7d5b;--no:#b4474f;--wait:#b8892f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.5 Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.serif{font-family:'Cormorant Garamond',Georgia,serif}
+/* login */
+#login{min-height:100svh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 50% 0,#5b2236,var(--wine) 70%)}
+.lbox{width:100%;max-width:360px;background:var(--bg);border-radius:20px;padding:30px 24px;text-align:center;border:1px solid var(--gold)}
+.lbox .script{font:400 44px/1.1 'Great Vibes',cursive;color:var(--rose)}
+.lbox h1{font:600 14px Inter;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin:6px 0 20px}
+.lbox input[type=password]{width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;text-align:center;font-size:18px;letter-spacing:.3em}
+.lbox input:focus{outline:2px solid var(--rose-lt)}
+.keep{display:flex;gap:8px;justify-content:center;align-items:center;font-size:13px;color:var(--mute);margin:12px 0}
+.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:600;cursor:pointer;background:linear-gradient(135deg,#c9807f,#8e4a57);color:#fff}
+.btn.ghost{background:#fff;color:var(--rose);border:1px solid var(--line)}
+.btn.sm{padding:8px 14px;font-size:13px;border-radius:10px}
+#lerr{color:var(--no);font-size:13px;min-height:1.3em;margin-top:10px}
+/* app */
+header{position:sticky;top:0;z-index:10;background:var(--wine);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px}
+header .t{flex:1;min-width:0}
+header b{display:block;font:600 19px 'Cormorant Garamond',serif;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header small{color:var(--rose-lt);font-size:12px}
+header .btn{background:rgba(255,255,255,.12);padding:8px 12px;font-size:13px;border-radius:10px}
+main{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+.hero{background:linear-gradient(135deg,var(--wine2),var(--wine));color:#fff;border-radius:18px;padding:22px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--gold)}
+.hero .n{font:600 64px/1 'Cormorant Garamond',serif;color:var(--gold-lt)}
+.hero .l{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--rose-lt)}
+.hero .r{text-align:right;font-size:13px;color:var(--rose-lt)}
+.hero .r b{display:block;font:600 30px 'Cormorant Garamond',serif;color:#fff}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
+.st{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;border-left:4px solid var(--c,var(--rose))}
+.st b{display:block;font-size:26px;line-height:1.1}.st span{font-size:12px;color:var(--mute)}
+.bar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--line);margin:4px 0 6px}
+.bar i{display:block;height:100%}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-bottom:14px}
+.legend em{font-style:normal;display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.tabs button{flex:none;border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;font-size:13px;font-weight:600;color:var(--mute);cursor:pointer}
+.tabs button.on{background:var(--wine);color:#fff;border-color:var(--wine)}
+.tools{display:flex;gap:8px;margin:12px 0}
+.tools input{flex:1;min-width:0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.row{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
+.row .nm{font-weight:600}.row .meta{grid-column:1/-1;font-size:12px;color:var(--mute)}
+.row .w{grid-column:1/-1;font:italic 500 16px 'Cormorant Garamond',serif;color:var(--rose)}
+.pill{font-size:12px;font-weight:700;border-radius:99px;padding:3px 11px;color:#fff;background:var(--c)}
+.empty{text-align:center;color:var(--mute);padding:30px 10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:18px}
+.card h3{font:600 12px Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.foot{text-align:center;font-size:12px;color:var(--mute);margin-top:18px}
+@media(min-width:620px){.stats{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<section id="login">
+  <form class="lbox" id="lf">
+    <div class="script">Aswini &amp; Amalnadh</div>
+    <h1>Host dashboard</h1>
+    <input id="pw" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Password" aria-label="Password">
+    <label class="keep"><input type="checkbox" id="keep"> Keep me signed in on this device</label>
+    <button class="btn" style="width:100%" id="lb" type="submit">Open dashboard</button>
+    <p id="lerr" role="alert"></p>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <header><div class="t"><b>Aswini &amp; Amalnadh</b><small id="upd">Loading…</small></div><button class="btn" id="rf" type="button">↻ Refresh</button><button class="btn" id="lo" type="button">Sign out</button></header>
+  <main>
+    <div class="hero"><div><div class="n" id="gc">0</div><div class="l">Guests coming</div></div><div class="r"><b id="dl">–</b>days to go<br>7 Feb 2027</div></div>
+    <div class="stats" id="st"></div>
+    <div class="bar" id="bar"></div>
+    <div class="legend"><span><em style="background:var(--ok)"></em>Attending</span><span><em style="background:var(--no)"></em>Declined</span><span><em style="background:var(--wait)"></em>Not replied yet</span></div>
+    <div class="tabs" id="tabs"></div>
+    <div class="tools"><input id="q" type="search" placeholder="Search name or wish…"><button class="btn ghost sm" id="csv" type="button">Export CSV</button></div>
+    <div id="list"></div>
+    <div class="card"><h3>Personal invitation link</h3>
+      <div class="tools" style="margin:0"><input id="gn" type="text" placeholder="Guest name, e.g. Rahul &amp; Family"><button class="btn sm" id="cp" type="button">Copy</button></div>
+      <p id="lk" style="font-size:12px;word-break:break-all;color:var(--mute);margin-top:8px"></p></div>
+    <p class="foot">Only guests who typed their name and opened the card appear here. Refreshes every minute.</p>
+  </main>
+</div>
+
+<script src="../config.js"></script>
+<script>
+const C=(window.WED||{}).cloud||'',$=i=>document.getElementById(i);
+const esc=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let D=null,tab='att',KEY='',timer;
+const store=()=>$('keep').checked?localStorage:sessionStorage;
+async function fetchData(k){
+  if(!C)throw{error:'Backend URL is missing in config.js'};
+  const r=await fetch(C+'?action=summary&key='+encodeURIComponent(k));const d=await r.json();
+  if(d.error)throw d;return d;
+}
+function model(){
+  const key=s=>String(s||'').trim().toLowerCase(),rs=D.rsvps,rm={};rs.forEach(r=>rm[key(r.n)]=r);
+  const g={};D.visitors.forEach(v=>{const k=key(v.g),x=g[k]||(g[k]={name:v.g,o:0,m:0,c:0,s:0,dev:[],t:v.t,f:v.f});x.o+=v.o;x.m+=v.m;x.c+=v.c;x.s+=v.s;if(v.d&&!x.dev.includes(v.d))x.dev.push(v.d)});
+  const guests=Object.values(g),att=rs.filter(r=>r.a=='y'),dec=rs.filter(r=>r.a!='y');
+  const wait=guests.filter(x=>!rm[key(x.name)]);
+  return{guests,att,dec,wait,rm,key,sum:f=>guests.reduce((a,x)=>a+x[f],0)};
+}
+function render(){
+  const M=model(),d=Math.ceil((new Date('2027-02-07T10:00:00+05:30')-Date.now())/864e5);
+  $('dl').textContent=Math.max(d,0);$('gc').textContent=M.att.reduce((a,r)=>a+r.g,0);
+  const S=[['Attending',M.att.length,'--ok'],['Declined',M.dec.length,'--no'],['Not replied',M.wait.length,'--wait'],['Opened card',M.guests.length,'--rose'],['Map taps',M.sum('m'),'--gold'],['Calendar saves',M.sum('c'),'--gold'],['Shares',M.sum('s'),'--gold'],['Total opens',M.sum('o'),'--gold']];
+  $('st').innerHTML=S.map(([k,v,c])=>`<div class="st" style="--c:var(${c})"><b>${v}</b><span>${k}</span></div>`).join('');
+  const tot=M.att.length+M.dec.length+M.wait.length||1;
+  $('bar').innerHTML=[[M.att.length,'--ok'],[M.dec.length,'--no'],[M.wait.length,'--wait']].map(([n,c])=>`<i style="width:${n/tot*100}%;background:var(${c})"></i>`).join('');
+  const T=[['att','Attending',M.att.length],['dec','Declined',M.dec.length],['wait','Not replied',M.wait.length],['all','All guests',M.guests.length]];
+  $('tabs').innerHTML=T.map(([k,l,n])=>`<button data-t="${k}" class="${k==tab?'on':''}">${l} (${n})</button>`).join('');
+  const q=$('q').value.trim().toLowerCase(),f=a=>a.filter(x=>JSON.stringify(Object.values(x)).toLowerCase().includes(q));let rows=[],html='';
+  if(tab=='att'){rows=f(M.att);html=rows.map(r=>`<div class="row"><span class="nm">${esc(r.n)}</span><span class="pill" style="--c:var(--ok)">${r.g} guest${r.g==1?'':'s'}</span>${r.w?`<span class="w">“${esc(r.w)}”</span>`:''}<span class="meta">Replied ${esc(r.ts)}</span></div>`).join('')}
+  if(tab=='dec'){rows=f(M.dec);html=rows.map(r=>`<div class="row"><span class="nm">${esc(r.n)}</span><span class="pill" style="--c:var(--no)">Declined</span>${r.w?`<span class="w">“${esc(r.w)}”</span>`:''}<span class="meta">Replied ${esc(r.ts)}</span></div>`).join('')}
+  if(tab=='wait'){rows=f(M.wait);html=rows.map(x=>`<div class="row"><span class="nm">${esc(x.name)}</span><span class="pill" style="--c:var(--wait)">Opened ×${x.o}</span><span class="meta">Last seen ${esc(x.t)} · ${esc(x.dev.join(', '))}</span></div>`).join('')}
+  if(tab=='all'){rows=f(M.guests);html=rows.map(x=>{const r=M.rm[M.key(x.name)],st=r?(r.a=='y'?['Attending','--ok']:['Declined','--no']):['Not replied','--wait'];return`<div class="row"><span class="nm">${esc(x.name)}</span><span class="pill" style="--c:var(${st[1]})">${st[0]}</span><span class="meta">Opened ×${x.o} · map ${x.m} · calendar ${x.c} · last seen ${esc(x.t)} · ${esc(x.dev.join(', '))}</span></div>`}).join('')}
+  $('list').innerHTML=html||'<p class="empty">Nothing here yet.</p>';window.__rows=rows;
+}
+async function load(k,quiet){
+  try{D=await fetchData(k);KEY=k;$('login').hidden=true;$('app').hidden=false;$('upd').textContent='Updated '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'});render();
+    clearInterval(timer);timer=setInterval(()=>{if(!document.hidden)load(KEY,true)},60000);return true}
+  catch(e){if(!quiet){$('lerr').textContent=e.error||'Could not reach the backend. Check config.js.'}if(e.error=='Wrong password'){signOut(true)}return false}
+}
+function signOut(keepMsg){clearInterval(timer);localStorage.removeItem('hk');sessionStorage.removeItem('hk');$('app').hidden=true;$('login').hidden=false;$('pw').value='';if(!keepMsg)$('lerr').textContent=''}
+$('lf').onsubmit=async e=>{e.preventDefault();const k=$('pw').value.trim();if(!k)return;$('lb').textContent='Checking…';$('lerr').textContent='';
+  if(await load(k)){store().setItem('hk',k)}$('lb').textContent='Open dashboard'};
+$('rf').onclick=()=>load(KEY);$('lo').onclick=()=>signOut();
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;render()}};
+$('q').oninput=render;
+$('csv').onclick=()=>{const M=model(),R=window.__rows||[],h={att:['Guest','Guests','Wish','Replied'],dec:['Guest','Wish','Replied'],wait:['Guest','Times opened','Last seen'],all:['Guest','Times opened','Last seen']}[tab],
+  line=tab=='att'?r=>[r.n,r.g,r.w,r.ts]:tab=='dec'?r=>[r.n,r.w,r.ts]:r=>[r.name,r.o,r.t];
+  const csv=[h,...R.map(line)].map(a=>a.map(c=>'"'+String(c??'').replace(/"/g,'""')+'"').join(',')).join('\n'),a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='wedding-'+tab+'.csv';a.click()};
+const base=()=>location.origin+location.pathname.replace(/dashboard(\.html|\/index\.html|\/)?$/,'');
+$('gn').oninput=()=>{const g=$('gn').value.trim();$('lk').textContent=g?base()+'?guest='+encodeURIComponent(g):''};
+$('cp').onclick=()=>{const l=$('lk').textContent||base();navigator.clipboard&&navigator.clipboard.writeText(l).catch(()=>{});$('cp').textContent='Copied ✓';setTimeout(()=>$('cp').textContent='Copy',1500)};
+{const k=localStorage.getItem('hk')||sessionStorage.getItem('hk');if(k)load(k,true)}
+</script>
+</body>
+</html>
