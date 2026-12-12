@@ -1,1 +1,0 @@
-window.WED={cloud:'https://script.google.com/macros/s/AKfycbxy2xDNKdpN-bYxWkSgPPFESNfSZwBg_-qJjWaWhsLKf92LVtwclFXB5cFqCkmA65lDTA/exec',whatsapp:'918921523926'}; // cloud = your Apps Script Web app URL (see README) · whatsapp = 91XXXXXXXXXX
